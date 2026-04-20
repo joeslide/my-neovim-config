@@ -1,32 +1,31 @@
+-- lua/plugins/telescope.lua
 return {
   {
     "nvim-telescope/telescope.nvim",
-    branch = "0.1.x",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    cmd = "Telescope",
+    version = false,        -- use latest main branch (recommended after the breaking change)
+    keys = {
+      { "<leader>ff", "<cmd>Telescope find_files<CR>",  desc = "Find Files" },
+      { "<leader>fg", "<cmd>Telescope live_grep<CR>",   desc = "Live Grep" },
+      { "<leader>fb", "<cmd>Telescope buffers<CR>",     desc = "Find Buffers" },
+      { "<leader>fh", "<cmd>Telescope help_tags<CR>",   desc = "Help Tags" },
+      { "<leader>fd", "<cmd>Telescope diagnostics<CR>", desc = "Diagnostics" },
     },
-    config = function()
-      local telescope = require("telescope")
-      local builtin = require("telescope.builtin")
-
-      telescope.setup({
-        defaults = {
-          mappings = {
-            i = {
-              ["<C-k>"] = require("telescope.actions").move_selection_previous,
-              ["<C-j>"] = require("telescope.actions").move_selection_next,
-            },
+    opts = {
+      defaults = {
+        layout_strategy = "horizontal",
+        sorting_strategy = "ascending",
+        border = true,
+        prompt_prefix = "   ",
+        selection_caret = "   ",
+        path_display = { "truncate" },
+        mappings = {
+          i = {
+            ["<C-u>"] = false,   -- clear line instead of scroll
           },
         },
-      })
-
-      local opts= { noremap = true, silent = true }
-      vim.keymap.set("n", "<leader>ff", builtin.find_files, vim.tbl_extend("force", opts, { desc = "Find files" }))
-      vim.keymap.set("n", "<leader>fg", builtin.live_grep,  vim.tbl_extend("force", opts, { desc = "Live grep" }))
-      vim.keymap.set("n", "<leader>fb", builtin.buffers,    vim.tbl_extend("force", opts, { desc = "Buffers" }))
-      vim.keymap.set("n", "<leader>fh", builtin.help_tags,  vim.tbl_extend("force", opts, { desc = "Help tags" }))
-      vim.keymap.set("n", "<leader>fr", builtin.oldfiles,   vim.tbl_extend("force", opts, { desc = "Recent files" }))
-      vim.keymap.set("n", "<leader>fd", builtin.diagnostics, vim.tbl_extend("force", opts, { desc = "Diagnostics" }))
-    end,
+      },
+    },
   },
 }

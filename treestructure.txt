@@ -1,0 +1,15 @@
+C:\Users\overa\AppData\Local\nvim\
+├── init.lua
+├── lazy-lock.json          ← keep this (don't delete)
+├── .gitignore
+└── lua\
+    ├── options.lua         ← general settings (termguicolors, etc.)
+    ├── keymaps.lua         ← all your global keymaps
+    ├── autocmds.lua        ← (optional) auto commands
+    └── plugins\
+        ├── ui.lua          ← bufferline, neo-tree, colorscheme, devicons, etc.
+        ├── treesitter.lua  ← nvim-treesitter
+        ├── lsp.lua         ← mason, lspconfig, mason-lspconfig, etc.
+        ├── cmp.lua         ← nvim-cmp + all completion plugins
+        ├── telescope.lua   ← telescope
+        └── ...             ← add more files as needed (e.g. copilot.lua, ufo.lua)
