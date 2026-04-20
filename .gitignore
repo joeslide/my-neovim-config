@@ -1,0 +1,32 @@
+# Lazy.nvim plugin cache and runtime data
+/lua/lazy/
+*/lazy/
+
+# Temporary and compiled files
+*.tmp
+*.log
+*.swp
+*~
+
+# Neovim cache and undo files
+/.cache/
+*/.cache/
+*/undodir/
+
+# Session and view files
+Session.vim
+*.viminfo
+*.shada
+
+# Local settings / machine-specific files
+.local.lua
+.neoconf.json
+.stylua.toml
+.luarc.json
+
+# Ignore everything in the data directory except the lockfile
+# (lazy.nvim downloads plugins here, no need to track them)
+**/lazy/**
+
+# But DO track the lockfile (recommended by lazy.nvim)
+!lazy-lock.json
